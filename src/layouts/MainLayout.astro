@@ -1,0 +1,41 @@
+---
+import SEOHead from '../components/seo/SEOHead.astro';
+import { Navbar } from '../components/layout/Navbar';
+import Footer from '../components/layout/Footer.astro';
+import '../styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+}
+
+const { title, description, canonicalUrl } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <SEOHead title={title} description={description} canonicalUrl={canonicalUrl} />
+  </head>
+  <body class="bg-[#F3F0E8] text-[#191B24] antialiased selection:bg-[#173FE5] selection:text-white">
+    <!-- Skip to Main Content (Accessibility) -->
+    <a href="#main-content" class="skip-link">
+      SKIP TO CONTENT [ENTER]
+    </a>
+
+    <!-- Subtle Editorial Grid & Noise Texture Background -->
+    <div class="editorial-bg" aria-hidden="true"></div>
+
+    <!-- Navigation Island -->
+    <Navbar client:load />
+
+    <!-- Main Content Region -->
+    <main id="main-content" class="relative z-10">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </body>
+</html>

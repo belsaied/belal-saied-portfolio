@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(25, 27, 36, 0.06)" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#F3F0E8" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  
+  <!-- Outer border -->
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#191B24" stroke-width="3" />
+  
+  <!-- Top brand bar -->
+  <rect x="24" y="24" width="1152" height="64" fill="#EBE7DC" stroke="#191B24" stroke-width="3" />
+  <text x="60" y="66" font-family="'Space Grotesk', sans-serif" font-weight="900" font-size="28" fill="#173FE5">BS. — BELAL SAIED</text>
+  <text x="820" y="66" font-family="'IBM Plex Mono', monospace" font-size="16" fill="#191B24">ENGINEERING IN MOTION // 2026</text>
+  <circle cx="1120" cy="56" r="8" fill="#D5F36B" stroke="#191B24" stroke-width="2" />
+
+  <!-- Main Headline -->
+  <text x="80" y="220" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="76" fill="#191B24" letter-spacing="-2">I BUILD</text>
+  <text x="80" y="310" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="88" fill="#173FE5" letter-spacing="-2">SYSTEMS</text>
+  <text x="80" y="400" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="76" fill="#191B24" letter-spacing="-2">THAT SCALE.</text>
+
+  <!-- Tagline -->
+  <text x="80" y="465" font-family="'Instrument Serif', serif" font-style="italic" font-size="34" fill="#FF633D">
+    .NET Backend Engineer | Distributed Systems &amp; Microservices
+  </text>
+  <text x="80" y="520" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#565968">
+    C# • .NET 9 • ASP.NET Core • RabbitMQ • MassTransit • gRPC • Docker • OpenTelemetry
+  </text>
+
+  <!-- Location Badge -->
+  <rect x="80" y="550" width="220" height="36" fill="#191B24" />
+  <text x="100" y="574" font-family="'IBM Plex Mono', monospace" font-size="14" fill="#D5F36B">CAIRO, EGYPT // ACTIVE</text>
+</svg>

@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CHROMATIC SIGNAL — DESIGN TOKENS & BASE STYLES
+   Client: Belal Saied — .NET Backend Engineer | Distributed Systems
+   ========================================================================== */
+
+:root {
+  /* Brand Color System (Exact Specification) */
+  --color-warm-paper: #F3F0E8;
+  --color-electric-cobalt: #173FE5;
+  --color-signal-orange: #FF633D;
+  --color-acid-lime: #D5F36B;
+  --color-ink: #191B24;
+  --color-concrete: #D8D5CC;
+
+  /* Semantic UI Tokens */
+  --bg-primary: var(--color-warm-paper);
+  --bg-secondary: #EBE7DC;
+  --bg-tertiary: #E2DDD0;
+  --bg-ink: var(--color-ink);
+  --bg-cobalt: var(--color-electric-cobalt);
+  
+  --text-primary: var(--color-ink);
+  --text-muted: #565968;
+  --text-light: #8E929E;
+  --text-inverse: var(--color-warm-paper);
+  --text-cobalt: var(--color-electric-cobalt);
+  --text-orange: var(--color-signal-orange);
+
+  --border-light: rgba(25, 27, 36, 0.12);
+  --border-strong: rgba(25, 27, 36, 0.28);
+  --border-concrete: var(--color-concrete);
+  --border-cobalt: var(--color-electric-cobalt);
+
+  /* Typography Stacks */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Code', 'Fira Code', Menlo, monospace;
+
+  /* Layout & Grid */
+  --max-width: 1400px;
+  --nav-height: 72px;
+  --grid-gap: clamp(1rem, 2.5vw, 2.5rem);
+  --section-pad-y: clamp(4.5rem, 8vw, 7.5rem);
+  --section-pad-x: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* Elevation & Shadows */
+  --shadow-editorial: 4px 4px 0px var(--color-ink);
+  --shadow-cobalt: 4px 4px 0px var(--color-electric-cobalt);
+  --shadow-orange: 4px 4px 0px var(--color-signal-orange);
+  --shadow-soft: 0 10px 30px -10px rgba(25, 27, 36, 0.08);
+
+  /* Transitions */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 150ms var(--ease-editorial);
+  --transition-normal: 280ms var(--ease-editorial);
+  --transition-slow: 500ms var(--ease-editorial);
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-display);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.55;
+  font-size: 1rem;
+}
+
+/* Fine Paper Texture & Technical Grid Overlay */
+.editorial-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(25, 27, 36, 0.045) 1px, transparent 0),
+    linear-gradient(to right, rgba(25, 27, 36, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 27, 36, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px, 120px 120px;
+  background-repeat: repeat;
+  opacity: 0.9;
+}
+
+/* Editorial Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+/* Technical Accent Lines & Grid borders */
+.tech-border {
+  border: 1px solid var(--border-light);
+}
+
+.tech-border-strong {
+  border: 1px solid var(--border-strong);
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border-light);
+  background: rgba(25, 27, 36, 0.03);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  line-height: 1;
+}
+
+.tech-tag-cobalt {
+  background: rgba(23, 63, 229, 0.08);
+  border-color: rgba(23, 63, 229, 0.25);
+  color: var(--color-electric-cobalt);
+}
+
+.tech-tag-orange {
+  background: rgba(255, 99, 61, 0.1);
+  border-color: rgba(255, 99, 61, 0.3);
+  color: var(--color-signal-orange);
+}
+
+.tech-tag-lime {
+  background: var(--color-acid-lime);
+  border-color: rgba(25, 27, 36, 0.2);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* Container & Layout */
+.container {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--section-pad-x);
+  padding-right: var(--section-pad-x);
+}
+
+.section-spacing {
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+  position: relative;
+  z-index: 1;
+}
+
+/* Editorial Button Styles */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 1.6rem;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-warm-paper);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 4px 4px 0px rgba(25, 27, 36, 0.2);
+}
+
+.btn-editorial:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-ink);
+}
+
+.btn-editorial:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px var(--color-ink);
+}
+
+.btn-cobalt {
+  background-color: var(--color-electric-cobalt);
+  border-color: var(--color-electric-cobalt);
+  color: #FFFFFF;
+}
+
+.btn-cobalt:hover {
+  background-color: #0d2fc2;
+  border-color: #0d2fc2;
+  box-shadow: 6px 6px 0px var(--color-ink);
+}
+
+.btn-orange {
+  background-color: var(--color-signal-orange);
+  border-color: var(--color-signal-orange);
+  color: #FFFFFF;
+}
+
+.btn-orange:hover {
+  background-color: #e54f2a;
+  border-color: #e54f2a;
+  box-shadow: 6px 6px 0px var(--color-ink);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0px rgba(25, 27, 36, 0.12);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-ink);
+  color: var(--color-warm-paper);
+  box-shadow: 6px 6px 0px var(--color-electric-cobalt);
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+  outline: 2px solid var(--color-electric-cobalt);
+  outline-offset: 3px;
+}
+
+/* Skip to Content Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1.5rem;
+  background: var(--color-electric-cobalt);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  z-index: 9999;
+  text-decoration: none;
+  font-weight: 600;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Reduced Motion Mode Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

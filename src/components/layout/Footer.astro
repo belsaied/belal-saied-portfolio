@@ -1,0 +1,103 @@
+---
+import { ArrowUp } from 'lucide-react';
+
+const currentYear = 2026;
+---
+
+<footer class="border-t-4 border-[#191B24] bg-[#191B24] text-[#F3F0E8] py-12 relative z-10" role="contentinfo">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10 items-start">
+      <!-- Monogram & Identity (5 cols) -->
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-[#173FE5] text-white font-['Space_Grotesk'] font-bold text-lg flex items-center justify-center border-2 border-white">
+            BS.
+          </div>
+          <div>
+            <span class="font-['Space_Grotesk'] font-bold text-base tracking-tight text-white block">
+              BELAL SAIED
+            </span>
+            <span class="font-['IBM_Plex_Mono'] text-xs text-[#D5F36B] tracking-wider uppercase block">
+              .NET BACKEND ENGINEER | DISTRIBUTED SYSTEMS
+            </span>
+          </div>
+        </div>
+
+        <p class="font-['IBM_Plex_Mono'] text-xs text-[#8E929E] max-w-sm leading-relaxed mb-4">
+          Engineering scalable backend architectures, clean microservices, and reliable software with .NET 9, RabbitMQ, and C# in Cairo, Egypt.
+        </p>
+
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-white/5 border border-white/15 text-[11px] font-['IBM_Plex_Mono'] text-[#D5F36B]">
+          <span class="w-2 h-2 rounded-full bg-[#173FE5] animate-ping"></span>
+          <span>CHROMATIC SIGNAL // ENGINEERING IN MOTION</span>
+        </div>
+      </div>
+
+      <!-- Quick Nav Links (4 cols) -->
+      <div class="md:col-span-4">
+        <span class="font-['IBM_Plex_Mono'] text-xs font-bold text-white uppercase tracking-wider block mb-4">
+          INDEXED DIRECTORY
+        </span>
+        <ul class="space-y-2 font-['IBM_Plex_Mono'] text-xs text-[#8E929E]">
+          <li>
+            <a href="#hero" class="hover:text-[#D5F36B] transition-colors flex items-center gap-2">
+              <span>00.</span> HOME OVERVIEW
+            </a>
+          </li>
+          <li>
+            <a href="#work" class="hover:text-[#D5F36B] transition-colors flex items-center gap-2">
+              <span>01.</span> SELECTED WORK (MICROSERVICES &amp; HMS)
+            </a>
+          </li>
+          <li>
+            <a href="#expertise" class="hover:text-[#D5F36B] transition-colors flex items-center gap-2">
+              <span>02.</span> TECHNICAL EXPERTISE GRID
+            </a>
+          </li>
+          <li>
+            <a href="#approach" class="hover:text-[#D5F36B] transition-colors flex items-center gap-2">
+              <span>03.</span> 5-STAGE ENGINEERING APPROACH
+            </a>
+          </li>
+          <li>
+            <a href="#about" class="hover:text-[#D5F36B] transition-colors flex items-center gap-2">
+              <span>04.</span> ABOUT BELAL SAIED
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="hover:text-[#D5F36B] transition-colors flex items-center gap-2">
+              <span>05.</span> CONTACT &amp; DISPATCH
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Back to Top & Location (3 cols) -->
+      <div class="md:col-span-3 flex flex-col items-start md:items-end justify-between h-full">
+        <a
+          href="#hero"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-white text-[#191B24] font-['IBM_Plex_Mono'] text-xs font-bold uppercase tracking-wider border-2 border-white hover:bg-[#D5F36B] transition-all"
+          aria-label="Back to Top"
+        >
+          <span>BACK TO TOP</span>
+          <ArrowUp className="w-3.5 h-3.5" />
+        </a>
+
+        <div class="mt-6 md:mt-0 text-left md:text-right font-['IBM_Plex_Mono'] text-[11px] text-[#8E929E]">
+          <div>CAIRO, EGYPT // UTC+2</div>
+          <div class="text-[#D5F36B]">OPEN FOR NEW CHALLENGES</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright & Integrity statement -->
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-['IBM_Plex_Mono'] text-[11px] text-[#8E929E]">
+      <div>
+        &copy; {currentYear} BELAL SAIED. ALL RIGHTS RESERVED.
+      </div>
+      <div>
+        PRODUCTION BUILD // ASTRO + REACT + TYPESCRIPT
+      </div>
+    </div>
+  </div>
+</footer>

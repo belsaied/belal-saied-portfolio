@@ -1,0 +1,38 @@
+---
+import { projects } from '../../data/projects';
+import { ProjectCard } from './ProjectCard';
+---
+
+<section
+  id="work"
+  class="section-spacing border-b-2 border-[#191B24] bg-[#F3F0E8]"
+  aria-label="Selected Engineering Projects"
+>
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Editorial Section Header -->
+    <div class="border-b-2 border-[#191B24] pb-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-3 h-3 bg-[#173FE5] border border-[#191B24]"></span>
+          <span class="font-['IBM_Plex_Mono'] text-xs font-bold text-[#173FE5] uppercase tracking-widest">
+            SECTION 01 // SELECTED WORK
+          </span>
+        </div>
+        <h2 class="text-4xl sm:text-6xl font-black font-['Space_Grotesk'] tracking-tight text-[#191B24]">
+          ENGINEERED ARCHITECTURES.
+        </h2>
+      </div>
+
+      <p class="font-['IBM_Plex_Mono'] text-sm text-[#565968] max-w-md">
+        Two production-aligned backend systems demonstrating distributed microservices decomposition, event choreography, and relational healthcare administration.
+      </p>
+    </div>
+
+    <!-- Projects List -->
+    <div class="space-y-12">
+      {projects.map((project) => (
+        <ProjectCard client:visible project={project} />
+      ))}
+    </div>
+  </div>
+</section>

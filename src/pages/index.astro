@@ -1,0 +1,44 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/hero/Hero.astro';
+import ProjectsSection from '../components/projects/ProjectsSection.astro';
+import { ExpertiseSection } from '../components/expertise/ExpertiseSection';
+import { EngineeringApproach } from '../components/approach/EngineeringApproach';
+import AboutSection from '../components/about/AboutSection.astro';
+import { FAQSection } from '../components/faq/FAQSection';
+import { ContactSection } from '../components/contact/ContactSection';
+---
+
+<MainLayout
+  title="Belal Saied — .NET Backend Engineer | Distributed Systems & Microservices"
+  description="I engineer scalable backend systems and distributed architectures, focusing on clean code, maintainable solutions, and reliable software."
+>
+  <!-- Hero Section (Section B) -->
+  <Hero />
+
+  <!-- Selected Projects (Section C) -->
+  <ProjectsSection />
+
+  <!-- Engineering Expertise (Section D) -->
+  <section id="expertise" class="section-spacing border-b-2 border-[#191B24] bg-[#EBE7DC]/30" aria-label="Technical Expertise">
+    <ExpertiseSection client:visible />
+  </section>
+
+  <!-- Engineering Approach (Section F) -->
+  <section id="approach" class="section-spacing border-b-2 border-[#191B24] bg-[#F3F0E8]" aria-label="Engineering Approach">
+    <EngineeringApproach client:visible />
+  </section>
+
+  <!-- About Section (Section E) -->
+  <AboutSection />
+
+  <!-- AEO / FAQ Section -->
+  <section id="faq" class="section-spacing border-b-2 border-[#191B24] bg-[#EBE7DC]/40" aria-label="Questions & Answers">
+    <FAQSection client:visible />
+  </section>
+
+  <!-- Contact Section (Section G) -->
+  <section id="contact" class="section-spacing bg-[#F3F0E8]" aria-label="Contact Belal Saied">
+    <ContactSection client:visible />
+  </section>
+</MainLayout>
