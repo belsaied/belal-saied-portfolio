@@ -1,44 +1,36 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Hero from '../components/hero/Hero.astro';
-import ProjectsSection from '../components/projects/ProjectsSection.astro';
-import { ExpertiseSection } from '../components/expertise/ExpertiseSection';
-import { EngineeringApproach } from '../components/approach/EngineeringApproach';
-import AboutSection from '../components/about/AboutSection.astro';
-import { FAQSection } from '../components/faq/FAQSection';
-import { ContactSection } from '../components/contact/ContactSection';
+import Projects from '../components/projects/ProjectsSection.astro';
+import {engineeringSteps} from '../data/approach';
+import {faqItems} from '../data/faq';
+import Reach from '../components/contact/Reach.astro';
+import Experience from '../components/Experience.astro';
+const skills=[
+ ['Languages & frameworks','Web apps, APIs and service contracts',['C#','.NET 8–10','ASP.NET Core MVC','EF Core','React','SignalR','Hangfire','Dapper','LINQ','gRPC','OpenAPI'],['HTML5','CSS3','JavaScript','Bootstrap','jQuery','C++','OOP','Data structures & algorithms','Big-O analysis']],
+ ['Architecture & data','Service design, storage and access control',['Microservices','Clean Architecture','CQRS','MediatR','SQL Server','PostgreSQL','MongoDB','Redis','RabbitMQ','MassTransit'],['API versioning','REST APIs','Ocelot','Onion Architecture','Repository','Unit of Work','Specification','Dependency injection','SOLID','EF Core migrations','Stored procedures','Normalization','Duende IdentityServer','OAuth 2.0','OpenID Connect','JWT','Refresh tokens','ASP.NET Core Identity','RBAC']],
+ ['Delivery & testing','Deployment, observability and integrations',['.NET Aspire','Docker','GitHub Actions','OpenTelemetry','xUnit','Moq','Shouldly','TDD','Stripe.NET','Twilio'],['Docker Compose','Git','GitHub','Visual Studio','Elasticsearch','Kibana','Serilog','Health checks','HTTP resilience','Unit & integration testing','SendGrid','MailKit','QuestPDF','ClosedXML','AutoMapper','FluentValidation']]
+] as const;
 ---
-
-<MainLayout
-  title="Belal Saied — .NET Backend Engineer | Distributed Systems & Microservices"
-  description="I engineer scalable backend systems and distributed architectures, focusing on clean code, maintainable solutions, and reliable software."
->
-  <!-- Hero Section (Section B) -->
+<MainLayout>
   <Hero />
-
-  <!-- Selected Projects (Section C) -->
-  <ProjectsSection />
-
-  <!-- Engineering Expertise (Section D) -->
-  <section id="expertise" class="section-spacing border-b-2 border-[#191B24] bg-[#EBE7DC]/30" aria-label="Technical Expertise">
-    <ExpertiseSection client:visible />
+  <Projects />
+  <section class="wrap block" id="skills">
+    <div class="heading"><h2>Tech Stack</h2><p>The tools behind<br/>my work.</p></div>
+    <div class="grid">{skills.map(([title,description,items,more])=>
+      <div class="skill"><h3>{title}</h3><p>{description}</p>
+        <ul>{items.map(item=><li>{item}</li>)}</ul>
+        <details><summary>More skills</summary><ul>{more.map(item=><li>{item}</li>)}</ul></details>
+      </div>)}</div>
   </section>
-
-  <!-- Engineering Approach (Section F) -->
-  <section id="approach" class="section-spacing border-b-2 border-[#191B24] bg-[#F3F0E8]" aria-label="Engineering Approach">
-    <EngineeringApproach client:visible />
+  <Experience />
+  <section class="wrap block answers" id="approach">
+    <div><small>Engineering</small><h2>My process<span>.</span></h2></div>
+    <div>{engineeringSteps.map(step=><details><summary>{step.title}</summary><p class="muted">{step.summary}</p></details>)}</div>
   </section>
-
-  <!-- About Section (Section E) -->
-  <AboutSection />
-
-  <!-- AEO / FAQ Section -->
-  <section id="faq" class="section-spacing border-b-2 border-[#191B24] bg-[#EBE7DC]/40" aria-label="Questions & Answers">
-    <FAQSection client:visible />
+  <section class="wrap block answers" id="faq">
+    <div><small>FAQ</small><h2>Questions<span>.</span></h2></div>
+    <div>{faqItems.map(item=><details><summary>{item.question}</summary><p class="muted">{item.detailedAnswer}</p></details>)}</div>
   </section>
-
-  <!-- Contact Section (Section G) -->
-  <section id="contact" class="section-spacing bg-[#F3F0E8]" aria-label="Contact Belal Saied">
-    <ContactSection client:visible />
-  </section>
+  <Reach />
 </MainLayout>

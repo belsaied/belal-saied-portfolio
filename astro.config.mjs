@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://belalsaied.github.io',
+  site: 'https://belsaied.github.io',
   base: '/belal-saied-portfolio',
 
   integrations: [

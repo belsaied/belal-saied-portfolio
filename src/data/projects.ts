@@ -8,7 +8,7 @@ export const projects: Project[] = [
     tagline: 'Event-driven, polyglot persistence microservices ecosystem built with .NET 9 & Aspire',
     role: 'Backend Architect & Systems Engineer',
     description:
-      'A production-grade distributed e-commerce system built around independently deployable services, with dedicated polyglot data stores and asynchronous event-driven communication via RabbitMQ and MassTransit.',
+      'I used .NET Aspire to run four business services behind an Ocelot gateway. OpenTelemetry traces requests across services, and Duende IdentityServer issues access tokens.',
     architectureType: 'Microservices Architecture / Event-Driven / Polyglot Persistence',
     coreTech: [
       'C#',
@@ -46,7 +46,7 @@ export const projects: Project[] = [
       'Configured high-speed inter-service communication between Basket and Discount services using gRPC.',
       'Unified request routing, rate limiting, and token validation via Ocelot API Gateway with centralized telemetry through OpenTelemetry and .NET Aspire.'
     ],
-    githubUrl: 'https://github.com/belsaied/E-CommerceMicroService', // Placeholder to be replaced if needed
+    githubUrl: 'https://github.com/belsaied/E-CommerceMicroService',
     services: [
       {
         id: 'catalog-service',
@@ -57,7 +57,7 @@ export const projects: Project[] = [
         communication: ['HTTP REST via Ocelot', 'RabbitMQ event publish (CatalogItemUpdated)'],
         port: ':5001',
         description:
-          'Manages product metadata, catalog taxonomies, and rich schema-less attributes with fast document retrieval.',
+          'Stores products, brands and types in MongoDB.',
         keyFeatures: [
           'Document store indexing for sub-10ms query times',
           'Optimistic concurrency checks on inventory stock updates',
@@ -73,7 +73,7 @@ export const projects: Project[] = [
         communication: ['HTTP REST via Gateway', 'gRPC Client -> Discount Service', 'RabbitMQ publisher -> OrderCreated'],
         port: ':5002',
         description:
-          'Provides transient shopping basket persistence with automatic TTL expiration and ultra-low latency checkout validation.',
+          'Stores carts in Redis, calls Discount over gRPC and publishes checkout events with MassTransit.',
         keyFeatures: [
           'Redis hash caching with atomic basket updates',
           'gRPC inter-service discount validation before checkout',
@@ -89,7 +89,7 @@ export const projects: Project[] = [
         communication: ['gRPC Server (High throughput direct RPC)', 'HTTP Admin REST'],
         port: ':5003',
         description:
-          'High-throughput coupon and promotional rule lookup built with PostgreSQL and lightweight Dapper for raw SQL speed.',
+          'Looks up discounts in PostgreSQL with Dapper and returns them to Basket over gRPC.',
         keyFeatures: [
           'Native gRPC protocol buffers for binary inter-service messaging',
           'Dapper micro-ORM raw parameterized SQL execution',
@@ -105,7 +105,7 @@ export const projects: Project[] = [
         communication: ['RabbitMQ Consumer (BasketCheckoutConsumer)', 'HTTP REST via Gateway'],
         port: ':5004',
         description:
-          'Core transactional domain handling order placement, state transitions, validation, and relational persistence.',
+          'Consumes checkout events, validates the command and writes orders to SQL Server using EF Core.',
         keyFeatures: [
           'CQRS with MediatR command and query separation',
           'Idempotent RabbitMQ event consumption avoiding duplicate orders',
@@ -122,11 +122,11 @@ export const projects: Project[] = [
     tagline: 'Robust healthcare administration backend with strict role-based security & relational integrity',
     role: 'Backend API Engineer',
     description:
-      'An ASP.NET Core backend API project developed to manage clinical operations, medical appointments, staff workflows, and patient records with granular role-based security, email confirmation, and audit-ready error handling.',
+      'I built an ASP.NET Core 10 API for eight hospital modules, from appointments and medical records to ward management, billing and insurance.',
     architectureType: 'Clean Layered Architecture / Monolithic Web API',
     coreTech: [
       'C#',
-      '.NET 9',
+      '.NET 10',
       'ASP.NET Core Web API',
       'Entity Framework Core',
       'SQL Server',
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     infrastructure: [
       'Docker',
       'Swagger / OpenAPI',
-      'SMTP Email Dispatcher',
+      'SignalR', 'Hangfire', 'QuestPDF', 'ClosedXML', 'Stripe', 'Twilio', 'MailKit', 'SendGrid',
       'Serilog Structured Logging'
     ],
     patterns: [
@@ -146,12 +146,31 @@ export const projects: Project[] = [
       'Validation Pipeline'
     ],
     highlights: [
-      'Engineered relational database schema in SQL Server with EF Core migrations, indexing foreign keys for medical records.',
+      'Delivered real-time updates with SignalR, scheduled jobs with Hangfire and added PDF and Excel reports.',
+      'Integrated Stripe payments with webhook verification, Twilio SMS and email notifications.',
       'Implemented secure JWT-based authentication with refresh tokens, email confirmation, and password reset flows.',
       'Built multi-tiered authorization enforcing role-based policies (Doctor, Admin, Receptionist, Patient).',
       'Architected centralized error-handling middleware that intercepts unhandled exceptions and outputs standard RFC 7807 problem details.',
       'Provided comprehensive OpenAPI / Swagger documentation with request-response schema contracts.'
     ],
     githubUrl: 'https://github.com/belsaied/Hospital_GradSolution' // Placeholder to be replaced if needed
+  },
+  {
+    id: 'fatafit-elsokkar',
+    number: '03',
+    title: 'Fatafit El Sokkar',
+    role: 'Freelance developer',
+    tagline: 'Arabic storefront and order enquiries for a home bakery',
+    description: 'Customers browse the Arabic catalogue, choose a dessert and send their selection through WhatsApp. The bakery can update its menu, prices and photos from a private dashboard.',
+    architectureType: 'Layered MVC application',
+    coreTech: ['C#', '.NET 10', 'ASP.NET Core MVC', 'EF Core', 'SQL Server'],
+    infrastructure: ['ASP.NET Core Identity', 'Docker', 'xUnit'],
+    patterns: ['Repository', 'Unit of Work'],
+    highlights: [
+      'Built a right-to-left storefront with touch and keyboard controls for the featured desserts.',
+      'Kept pricing and WhatsApp message generation in the business layer so the catalogue and enquiry use the same product data.',
+      'Separated staff sign-in from the public catalogue and added category breakdowns to the dashboard.'
+    ],
+    githubUrl: ''
   }
 ];

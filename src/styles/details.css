@@ -1,0 +1,634 @@
+.symbol {
+  width: 1.26em;
+  height: 1.26em;
+  flex: none;
+  vertical-align: middle;
+  transition: transform 0.35s;
+}
+a:has(.symbol),
+.socials,
+.mail,
+.menu-base,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+a:is(:hover, :focus-visible) .symbol,
+button:is(:hover, :focus-visible) .symbol {
+  transform: translateY(-3px) rotate(-9deg);
+}
+.socials {
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+.socials.compact {
+  gap: 9px;
+}
+.compact a,
+.dismiss > span:last-child {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #131313;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+#menu {
+  position: fixed;
+  inset: 24px 24px 24px auto;
+  margin: 0;
+  padding: clamp(22px, 3.6vw, 64px);
+  width: min(680px, calc(100% - 48px));
+  max-width: none;
+  max-height: none;
+  height: auto;
+  background: #fafafa;
+  color: #131313;
+  border-radius: 24px;
+  border: 0;
+  overflow: auto;
+  color-scheme: light;
+}
+#menu[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+}
+#menu::backdrop {
+  background: #0008;
+  backdrop-filter: blur(7px);
+}
+#menu a:hover {
+  color: inherit;
+}
+#menu .compact a:hover {
+  color: white;
+}
+#menu nav {
+  display: grid;
+  justify-content: stretch;
+  gap: clamp(22px, 7vh, 64px);
+}
+#menu a:focus-visible,
+#menu button:focus-visible {
+  outline-color: #805500;
+}
+.dismiss {
+  align-self: end;
+  display: flex;
+  gap: 16px;
+  font-size: 21px;
+  align-items: center;
+  float: none;
+  width: auto;
+  height: auto;
+}
+.dismiss > span:last-child {
+  font: 300 36px/1 Arial;
+  transition: rotate 0.4s;
+}
+.dismiss:hover > span:last-child {
+  rotate: 90deg;
+}
+.primary {
+  display: grid;
+  justify-items: start;
+  font-size: clamp(42px, min(8vw, 8.5vh), 72px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.secondary {
+  gap: 14px 24px;
+  font-size: 18px;
+  flex-wrap: wrap;
+}
+.menu-base {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.roll {
+  display: inline-block;
+  vertical-align: middle;
+  overflow: hidden;
+  line-height: 1.24;
+  white-space: pre;
+}
+.roll > span {
+  display: inline-block;
+  white-space: pre;
+}
+.pill .roll {
+  font: inherit;
+  line-height: 1.24;
+}
+footer .brand .roll,
+footer .brand .roll > span {
+  color: inherit;
+}
+footer .links nav {
+  gap: 12px 18px;
+  max-width: 235px;
+}
+.baseline .roll {
+  pointer-events: none;
+}
+summary:hover::after {
+  transform: rotate(90deg);
+}
+summary::after {
+  transition: transform 0.35s;
+}
+@media (min-width: 801px) and (max-width: 1050px) {
+  .front {
+    padding: 5%;
+    font-size: clamp(16px, 2.15vw, 22px);
+  }
+  .front em {
+    font-size: 9px;
+    margin-bottom: 6px;
+  }
+  .folder-info {
+    font-size: 11px;
+  }
+}
+
+#projects .folders {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 42px);
+}
+#projects .folder {
+  aspect-ratio: 1.48;
+}
+.front {
+  font-size: clamp(21px, 2.05vw, 33px);
+  padding: 7%;
+}
+.front em {
+  display: block;
+  font:
+    600 clamp(10px, 0.82vw, 13px)/1.3 Space,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  color: #ffe077;
+}
+.front em:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffda36;
+  margin-right: 7px;
+}
+.commerce,
+article:first-child .front b {
+  background: #ffda36;
+}
+.commerce svg {
+  width: 100%;
+}
+article:first-child .front {
+  background: linear-gradient(135deg, #48412a, #24231d 62%);
+  border-color: #c9ac43;
+  box-shadow: 0 12px 36px #ffc60012;
+}
+.folder-info {
+  font-size: clamp(12px, 1.02vw, 15px);
+  gap: 6px;
+}
+#freelance {
+  scroll-margin-top: 24vh;
+}
+#ecommerce-microservices {
+  width: min(980px, 94%);
+  max-width: none;
+}
+#projects dialog button:not(form button) {
+  float: none;
+  width: auto;
+  height: auto;
+}
+#projects dialog .feature {
+  padding: clamp(14px, 2.6vw, 34px);
+  margin: 25px 0;
+  grid-template-columns: 2fr 3fr;
+  gap: 20px;
+}
+#projects .trace {
+  grid-column: auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+#projects .trace strong {
+  font-size: 18px;
+}
+#projects .trace p {
+  font-size: 15px;
+  min-height: 7em;
+}
+#projects .stops button {
+  padding: 6px 9px;
+  font-size: 14px;
+  min-height: 40px;
+}
+#projects dialog h4 {
+  margin-top: 24px;
+}
+#projects dialog .trace h4 {
+  margin-top: 8px;
+}
+#projects dialog form button {
+  position: relative;
+  z-index: 2;
+}
+#experience {
+  width: min(1340px, 90%);
+}
+.roadmap {
+  --depth: clamp(76px, 7vw, 108px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-top: 12px;
+}
+.roadmap svg {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  top: 12px;
+  height: var(--depth);
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.35;
+}
+.roadmap path {
+  vector-effect: non-scaling-stroke;
+}
+.milestone {
+  position: relative;
+  padding: calc(44px + var(--depth) * 0.08) 8% 0;
+}
+.milestone:nth-child(odd) {
+  padding-top: calc(44px + var(--depth) * 0.92);
+}
+.marker {
+  position: absolute;
+  top: calc(var(--depth) * 0.08);
+  left: 50%;
+  translate: -50% -50%;
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid var(--soft);
+  display: grid;
+  place-items: center;
+}
+.marker:after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.milestone:nth-child(odd) .marker {
+  top: calc(var(--depth) * 0.92);
+}
+.milestone:first-of-type .marker,
+.milestone b {
+  background: var(--paper);
+  color: var(--ink);
+}
+.milestone:first-of-type .marker:after {
+  background: var(--ink);
+}
+.milestone b {
+  display: inline-block;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 4px;
+}
+.milestone small {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+.milestone h3 {
+  font-size: clamp(22px, 1.9vw, 30px);
+  margin: 14px 0 19px;
+}
+.milestone strong {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.milestone p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.58;
+  color: var(--soft);
+}
+.reach {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+}
+.reach p {
+  font-size: clamp(18px, 1.55vw, 24px);
+  max-width: 32ch;
+  line-height: 1.55;
+  color: var(--soft);
+  margin: 32px 0;
+}
+.mail {
+  position: relative;
+  display: flex;
+  margin: clamp(30px, 4vw, 64px) 0;
+  gap: 18px;
+  font-size: clamp(17px, 1.5vw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.mail button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 16px;
+}
+.mail [role="status"] {
+  position: absolute;
+  top: 100%;
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+#draft {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 22px;
+  align-content: start;
+}
+#draft label {
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 0;
+}
+#draft input,
+#draft textarea {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  resize: vertical;
+  color: inherit;
+  font:
+    400 clamp(16px, 1.3vw, 20px)/1.45 Space,
+    sans-serif;
+  border-bottom: 1px solid var(--soft);
+  padding: 18px 0;
+}
+#draft ::placeholder {
+  color: var(--soft);
+}
+#draft label:last-of-type,
+#draft button {
+  grid-column: 1/-1;
+}
+#draft button {
+  justify-self: start;
+  padding: 18px 26px;
+  gap: 36px;
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roll > span {
+    transition: transform 0.42s cubic-bezier(0.2, 0.7, 0.1, 1) var(--lag);
+    text-shadow: 0 1.24em currentColor;
+  }
+  :is(a, button, summary):is(:hover, :focus-visible) .roll > span {
+    transform: translateY(-100%);
+  }
+  .wordmark {
+    animation: drift 4.5s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      translate: 0 -2px;
+    }
+    50% {
+      translate: 0 2px;
+    }
+  }
+  #menu[open] {
+    animation: panel 0.48s cubic-bezier(0.18, 0.8, 0.2, 1) both;
+  }
+  #menu[open] :is(.dismiss, .primary a, .secondary, .menu-base) {
+    animation: unfold 0.48s 0.12s ease-out backwards;
+  }
+  #menu[open] .primary a:nth-child(2) {
+    animation-delay: 0.17s;
+  }
+  #menu[open] .primary a:nth-child(3) {
+    animation-delay: 0.22s;
+  }
+  #menu[open].leaving {
+    animation: retreat 0.32s 0.21s ease-in both;
+    pointer-events: none;
+  }
+  #menu[open].leaving :is(.primary a, .dismiss, .secondary, .menu-base) {
+    animation: drop 0.28s ease-in both;
+  }
+  #menu[open].leaving .primary a:nth-child(2) {
+    animation-delay: 0.035s;
+  }
+  #menu[open].leaving .primary a:first-child {
+    animation-delay: 0.07s;
+  }
+  @keyframes panel {
+    from {
+      clip-path: inset(0 0 97% 91% round 25px);
+      opacity: 0;
+    }
+    to {
+      clip-path: inset(0 round 24px);
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(50px) rotate(5deg);
+    }
+  }
+  @keyframes drop {
+    to {
+      opacity: 0;
+      transform: translateY(25vh) rotate(-16deg);
+    }
+  }
+  @keyframes retreat {
+    to {
+      clip-path: inset(0 0 96% 94% round 22px);
+      opacity: 0;
+    }
+  }
+  .front em:before {
+    animation: pulse 2.8s infinite;
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 #ffda3600;
+    }
+    40% {
+      box-shadow: 0 0 0 5px #ffda3630;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .roadmap svg {
+      animation: ink linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+    @keyframes ink {
+      from {
+        stroke-dasharray: 0 1;
+      }
+      to {
+        stroke-dasharray: 1 1;
+      }
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .roadmap {
+    display: block;
+    max-width: 600px;
+    margin: auto;
+  }
+  .roadmap svg {
+    display: none;
+  }
+  .roadmap .milestone:nth-child(n) {
+    padding: 0 0 32px 76px;
+  }
+  .roadmap .milestone:nth-child(n) .marker {
+    left: 16px;
+    top: 15px;
+  }
+  .roadmap .milestone:nth-child(odd) .marker {
+    left: 46px;
+  }
+  .milestone:not(:last-child):before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 15px;
+    width: 30px;
+    height: 100%;
+    background: center/100% 100%
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 C0 50 30 50 30 100' fill='none' stroke='%23999' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  .milestone:nth-child(odd):before {
+    transform: scaleX(-1);
+  }
+  .milestone small {
+    margin: 0;
+  }
+  .milestone b {
+    margin-bottom: 7px;
+  }
+  .front {
+    font-size: 19px;
+  }
+  .front em {
+    margin-bottom: 6px;
+    font-size: 9px;
+  }
+  .folder-info {
+    flex-wrap: wrap;
+  }
+  .mail {
+    gap: 8px;
+  }
+  .mail button {
+    width: 39px;
+    height: 39px;
+  }
+}
+@media (max-width: 800px) {
+  #projects .folders,
+  #projects dialog .feature,
+  .reach {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  #projects .folders {
+    max-width: 460px;
+    margin-inline: auto;
+  }
+  .front {
+    font-size: clamp(22px, 6vw, 31px);
+  }
+  .front em {
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+  #ecommerce-microservices {
+    padding: 18px;
+  }
+  #menu {
+    inset: 12px;
+    width: auto;
+    padding: 24px;
+  }
+  .secondary {
+    font-size: 16px;
+  }
+  .menu-base {
+    font-size: 15px;
+  }
+  .mail {
+    font-size: clamp(14px, 4.2vw, 20px);
+  }
+  #draft {
+    grid-template-columns: 1fr;
+  }
+  .milestone p {
+    font-size: 16px;
+  }
+  #projects .trace strong {
+    font-size: 14px;
+  }
+  #projects dialog .feature {
+    gap: 14px;
+  }
+  .socials {
+    gap: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .mail a svg,
+  .menu-base a svg {
+    display: none;
+  }
+  .front em {
+    font-size: 9px;
+  }
+  #projects .trace-top {
+    flex-wrap: wrap;
+  }
+  .menu-base {
+    font-size: 14px;
+  }
+}

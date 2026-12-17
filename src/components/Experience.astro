@@ -1,0 +1,25 @@
+---
+import Mark from './common/Mark.astro';
+const cv=import.meta.env.BASE_URL.replace(/\/$/, '')+'/assets/Belal-Saied-CV.pdf?v=8b817dbe';
+const entries=[
+ ['Dec 2026 – Present','Full-Stack Developer Intern','Stock Squares','I build React and ASP.NET Core features for a financial education platform. I added password feedback, persistent sessions and role-based access, and tested sign-in, registration and token refresh.'],
+ ['Oct – Nov 2026','.NET Backend Development Intern','Syntecxhub','I built APIs for users, products and file uploads, including search filters, pagination and file validation. GitHub Actions ran my xUnit and Moq tests on every push and pull request.'],
+ ['Dec 2025 – Jan 2026','.NET Development Intern','Codveda Technologies','I developed ASP.NET Core features with C#, EF Core and SQL Server. I integrated REST APIs and protected endpoints with JWT authentication and input validation.'],
+ ['Apr – Oct 2024','.NET Web Developer Trainee','Digital Egypt Pioneers Initiative','During 200 hours of training, I built a hospital system with over 20 REST endpoints and separate access for doctors, patients and administrators.'],
+ ['Oct 2022 – Jul 2026','Bachelor of Computer Science','New Cairo Academy','I graduated with a 3.1 GPA. My coursework included databases, algorithms, computer vision and machine learning. I also mentored over 30 students in competitive programming.']
+];
+---
+<section class="wrap block" id="experience">
+  <div class="heading"><h2>Experience.</h2><a href={cv} download><Mark name="Download"/>Download CV</a></div>
+  <div class="roadmap">
+    <svg viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M0 8C98 8 102 92 200 92S302 8 400 8 502 92 600 92 702 8 800 8"/>
+    </svg>
+    {entries.map(([date,title,org,description],index)=>
+      <div class="milestone">
+        <div class="marker" aria-hidden="true"></div>
+        {index===0 && <b>Current role</b>}
+        <small>{date}</small><h3>{title}</h3><strong>{org}</strong><p>{description}</p>
+      </div>)}
+  </div>
+</section>

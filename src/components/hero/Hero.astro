@@ -1,147 +1,37 @@
 ---
-import { NetworkScene } from './NetworkScene';
-import { ArrowDownRight, FileDown, MapPin, Terminal, Cpu } from 'lucide-react';
+import Mark from '../common/Mark.astro';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
-
-<section
-  id="hero"
-  class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden border-b-2 border-[#191B24]"
-  aria-label="Hero Section"
->
-  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Top Metadata Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#191B24]/15 mb-8">
-      <div class="flex items-center gap-3">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#191B24] text-[#D5F36B] font-['IBM_Plex_Mono'] text-xs font-bold tracking-wider">
-          <Terminal className="w-3.5 h-3.5" />
-          SYSTEM REF: BS-NET-2026
-        </span>
-        <span class="font-['IBM_Plex_Mono'] text-xs text-[#565968] hidden sm:inline">
-          ARCHITECTURE // EVENT-DRIVEN &amp; CQRS
-        </span>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <div class="flex items-center gap-1.5 text-xs font-['IBM_Plex_Mono'] text-[#191B24]">
-          <MapPin className="w-3.5 h-3.5 text-[#FF633D]" />
-          <span>Cairo, Egypt</span>
-        </div>
-        <span class="text-[#8E929E]">/</span>
-        <div class="flex items-center gap-1.5 text-xs font-['IBM_Plex_Mono'] text-[#191B24]">
-          <span class="w-2 h-2 rounded-full bg-[#173FE5] animate-ping"></span>
-          <span class="font-semibold text-[#173FE5]">Open to Opportunities</span>
-        </div>
-      </div>
+<noscript><style is:global>.portrait{display:none}.start,.finish{background:center 26%/cover var(--photo);filter:grayscale(1)}</style></noscript>
+<div class="journey" style={`--photo:url(${base}/assets/belal.jpg)`}>
+  <section class="hero" aria-label="Belal Saied, .NET Backend Engineer">
+    <canvas aria-hidden="true"></canvas>
+    <h1 aria-label="Software Engineer">
+      {['SOFTWARE','ENGINEER'].map((word,row)=>
+        <span aria-hidden="true" class="line">
+          {row===0 && <svg viewBox="0 0 60 100"><path d="M55 6 8 50l47 44"/></svg>}
+          {Array.from(word).map((letter,i)=><b style={'--i:'+(i+row*8)}>{letter}</b>)}
+          {row===1 && <svg viewBox="0 0 110 100"><path d="M45 4 8 96M56 6l47 44-47 44"/></svg>}
+        </span>)}
+    </h1>
+    <div class="start"></div>
+    <div class="wrap baseline">
+      <a href="#about" aria-label="About Belal">©{new Date().getFullYear()}</a>
+      <a href="#projects" aria-label="Explore the e-commerce microservices project">{"{{ .NET & MICROSERVICES }}"} <span>↓</span></a>
     </div>
-
-    <!-- Main Grid: Editorial Typography Left + Interactive Topology Right -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <!-- Left Column: Oversized Typography & Value Proposition (7 cols) -->
-      <div class="lg:col-span-7 flex flex-col justify-center">
-        <div class="mb-2">
-          <span class="font-['IBM_Plex_Mono'] text-xs tracking-widest text-[#FF633D] font-bold uppercase">
-            // BELAL SAIED — .NET BACKEND ENGINEER
-          </span>
-        </div>
-
-        <!-- Headline: I BUILD SYSTEMS THAT SCALE. -->
-        <h1 class="text-5xl sm:text-7xl xl:text-8xl font-black font-['Space_Grotesk'] leading-[0.92] tracking-tighter text-[#191B24] mb-6">
-          I BUILD<br />
-          <span class="text-[#173FE5] inline-block underline decoration-4 decoration-[#D5F36B] underline-offset-8">
-            SYSTEMS
-          </span><br />
-          THAT SCALE.
-        </h1>
-
-        <!-- Supporting Editorial Statement -->
-        <p class="font-['Instrument_Serif'] italic text-2xl sm:text-3xl text-[#191B24] leading-snug mb-4 max-w-xl">
-          .NET Backend Engineer specializing in scalable backend systems, distributed architectures, and microservices.
-        </p>
-
-        <!-- Professional Positioning Statement -->
-        <p class="font-['IBM_Plex_Mono'] text-sm sm:text-base text-[#565968] leading-relaxed mb-8 max-w-xl">
-          I engineer scalable backend systems and distributed architectures, focusing on clean code, maintainable solutions, and reliable software.
-        </p>
-
-        <!-- Action CTAs -->
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a
-            href="#work"
-            class="btn-editorial btn-cobalt group"
-          >
-            <span>EXPLORE MY WORK</span>
-            <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-          </a>
-
-          <a
-            href="/assets/Belal-Saied-CV.pdf"
-            download
-            class="btn-editorial btn-orange group"
-            title="Download Belal Saied Curriculum Vitae (PDF)"
-          >
-            <span>DOWNLOAD CV</span>
-            <FileDown className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
-          </a>
-
-          <a
-            href="#contact"
-            class="btn-editorial btn-outline"
-          >
-            CONTACT
-          </a>
-        </div>
-
-        <!-- Technical Annotation Footer -->
-        <div class="mt-10 pt-6 border-t border-[#191B24]/15 grid grid-cols-3 gap-4">
-          <div>
-            <span class="block font-['IBM_Plex_Mono'] text-[10px] text-[#8E929E] uppercase tracking-wider">
-              PRIMARY STACK
-            </span>
-            <span class="font-['Space_Grotesk'] font-bold text-sm text-[#191B24]">
-              .NET 9 / C# 13
-            </span>
-          </div>
-          <div>
-            <span class="block font-['IBM_Plex_Mono'] text-[10px] text-[#8E929E] uppercase tracking-wider">
-              PARADIGM
-            </span>
-            <span class="font-['Space_Grotesk'] font-bold text-sm text-[#191B24]">
-              Clean &amp; CQRS
-            </span>
-          </div>
-          <div>
-            <span class="block font-['IBM_Plex_Mono'] text-[10px] text-[#8E929E] uppercase tracking-wider">
-              MESSAGING
-            </span>
-            <span class="font-['Space_Grotesk'] font-bold text-sm text-[#191B24]">
-              RabbitMQ Event Bus
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Interactive Network Topology (5 cols) -->
-      <div class="lg:col-span-5 flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <span class="font-['IBM_Plex_Mono'] text-xs font-bold text-[#191B24] uppercase flex items-center gap-1.5">
-            <Cpu className="w-3.5 h-3.5 text-[#173FE5]" />
-            DISTRIBUTED SYSTEM TOPOLOGY
-          </span>
-          <span class="font-['IBM_Plex_Mono'] text-[11px] text-[#565968]">
-            INTERACTIVE RUNTIME
-          </span>
-        </div>
-
-        <!-- React Island: NetworkScene -->
-        <NetworkScene client:load />
-
-        <!-- Legend & Description Card -->
-        <div class="p-4 bg-[#EBE7DC]/60 border border-[#191B24]/20 text-xs font-['IBM_Plex_Mono'] text-[#565968] leading-relaxed">
-          <p>
-            <strong class="text-[#191B24]">Architectural premise:</strong> Services maintain dedicated private storage (Database-per-Service). State propagation is orchestrated via asynchronous event choreography over RabbitMQ and low-latency gRPC RPCs.
-          </p>
-        </div>
-      </div>
+  </section>
+  <section class="wrap biography" id="about">
+    <div>
+      <h2>Hi, I’m <br/>Belal.</h2>
+      <h3>.NET Backend<br/>Engineer</h3>
+      <p class="location">Full-Stack Developer Intern at Stock Squares<br/>Cairo, Egypt<br/><a href={base+'/assets/Belal-Saied-CV.pdf?v=8b817dbe'} download><Mark name="Download"/>Download CV</a></p>
     </div>
-  </div>
-</section>
+    <div class="finish"></div>
+    <div>
+      <p>I build distributed systems in C#. My e-commerce platform takes a checkout from a Redis basket to a SQL Server order across four services.</p>
+      <a class="pill" href="#projects">Explore projects <span>↘</span></a>
+    </div>
+  </section>
+  <div class="portrait"><img src={base+'/assets/belal.jpg'} width="896" height="1195" fetchpriority="high" alt="Belal Saied"/></div>
+</div>
+<script src="./journey.ts"></script>

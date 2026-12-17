@@ -1,41 +1,23 @@
 ---
+import Dock from '../components/layout/Dock.astro';
 import SEOHead from '../components/seo/SEOHead.astro';
-import { Navbar } from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer.astro';
-import '../styles/tokens.css';
-
-interface Props {
-  title?: string;
-  description?: string;
-  canonicalUrl?: string;
-}
-
-const { title, description, canonicalUrl } = Astro.props;
+import '../styles/portfolio.css';
+import '../styles/showcase.css';
+import '../styles/details.css';
+import displayFont from '../assets/body.woff2?url';
 ---
-
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
-    <SEOHead title={title} description={description} canonicalUrl={canonicalUrl} />
+    <SEOHead />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
   </head>
-  <body class="bg-[#F3F0E8] text-[#191B24] antialiased selection:bg-[#173FE5] selection:text-white">
-    <!-- Skip to Main Content (Accessibility) -->
-    <a href="#main-content" class="skip-link">
-      SKIP TO CONTENT [ENTER]
-    </a>
-
-    <!-- Subtle Editorial Grid & Noise Texture Background -->
-    <div class="editorial-bg" aria-hidden="true"></div>
-
-    <!-- Navigation Island -->
-    <Navbar client:load />
-
-    <!-- Main Content Region -->
-    <main id="main-content" class="relative z-10">
-      <slot />
-    </main>
-
-    <!-- Footer -->
+  <body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
+    <Dock />
+    <main id="main-content"><slot /></main>
     <Footer />
+    <script src="./interactions.ts"></script>
   </body>
 </html>

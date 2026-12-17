@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://belalsaied.github.io/sitemap-index.xml
+Sitemap: https://belsaied.github.io/belal-saied-portfolio/sitemap-index.xml

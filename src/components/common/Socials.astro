@@ -1,0 +1,8 @@
+---
+import Mark from './Mark.astro';
+const {compact=false}=Astro.props;
+const links=[['LinkedIn','https://www.linkedin.com/in/belal-saied/'],['GitHub','https://github.com/belsaied']] as const;
+---
+<div class:list={['socials',{compact}]}>
+  {links.map(([name,url])=><a href={url} aria-label={name}><Mark name={name}/>{!compact && name}</a>)}
+</div>

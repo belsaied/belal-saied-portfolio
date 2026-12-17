@@ -1,0 +1,58 @@
+---
+const steps=[
+  ['Catalog','MongoDB','Browse the catalog','Ocelot routes product requests to Catalog.API. MongoDB stores product details, brands and types as documents.'],
+  ['Basket','Redis','Build a basket','Basket.API keeps each shopper’s cart in Redis. The cart changes frequently and only needs to last for the shopping session.'],
+  ['Discount','gRPC · PostgreSQL','Price the items','Basket calls Discount over gRPC. It needs the discount before it can calculate the total, so this request waits for a response.'],
+  ['Checkout','RabbitMQ · MassTransit','Accept checkout','Basket publishes a BasketCheckoutEvent, clears the cart and returns HTTP 202. The order can still be waiting in the queue.'],
+  ['Ordering','SQL Server · EF Core','Create the order','A MassTransit consumer passes the message to a MediatR command handler. Ordering saves the order in SQL Server independently of the original request.']
+];
+---
+<div class="feature">
+  <div class="stack" aria-hidden="true">
+    <svg viewBox="0 0 500 400" fill="none">
+      <defs>
+        <linearGradient id="glass"><stop stop-color="#353532"/><stop offset=".6" stop-color="#181817"/><stop offset="1" stop-color="#565651"/></linearGradient>
+        <linearGradient id="gold" x2=".9" y2=".6"><stop stop-color="#fffad5"/><stop offset="1" stop-color="#ffca12"/></linearGradient>
+        <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#fff" opacity=".26"/></pattern>
+      </defs>
+      <path d="M0 200H500V400H0Z" fill="url(#dots)" opacity=".5"/>
+      {steps.map((_,i)=>4-i).map(i=>
+        <g class:list={['layer',{active:i===0}]} data-layer={i} transform={`translate(0 ${i*53})`}>
+          <path d="M85 97v11l161 73q4 2 8 0l161-73V97" fill="#101010" stroke="#777"/>
+          <path class="plate" d="M87 94 246 20q4-2 8 0l159 74q5 3 0 6l-159 74q-4 2-8 0L87 100q-5-3 0-6Z" fill="url(#glass)" stroke="#aaa"/>
+          <path d="M116 97 250 35 384 97 250 159Z" fill="url(#dots)" stroke="#999" stroke-dasharray="2 5"/>
+          <path d="M87 97H35L0 76M413 97h52l35-21" stroke="currentColor" opacity=".55"/>
+          <circle cx="101" cy="109" r="2" fill="currentColor"/>
+          {i===0 && <text x="250" y="110" fill="currentColor" font-size="41" font-weight="700" text-anchor="middle">.NET</text>}
+          <text class="layer-label" x="2" y="70" font-size="16" font-weight="600">{steps[i][0]}</text>
+        </g>)}
+    </svg>
+  </div>
+  <div class="trace">
+    <div class="trace-top"><strong>Follow a checkout</strong><button class="next">Next step →</button></div>
+    <div class="stops" role="group" aria-label="Checkout stages">
+      {steps.map(([name],i)=><button aria-pressed={i===0?'true':'false'} aria-controls={'step'+i}>{name}</button>)}
+    </div>
+    <div aria-live="polite">
+      {steps.map(([,db,title,text],i)=><div hidden={i!==0} id={'step'+i}>
+        <small>0{i+1} / {db}</small><h4>{title}</h4><p>{text}</p>
+      </div>)}
+    </div>
+  </div>
+</div>
+<script>
+  const stops=Array.from(document.querySelectorAll<HTMLButtonElement>('.stops button'));
+  const next=document.querySelector<HTMLButtonElement>('.next')!;
+  let index=0;
+  function select(step:number){
+    index=step;
+    stops.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===step));
+      document.getElementById('step'+i)!.hidden=i!==step;
+      document.querySelector('[data-layer="'+i+'"]')!.classList.toggle('active',i===step);
+    });
+    next.textContent=step===stops.length-1?'Restart ↺':'Next step →';
+  }
+  stops.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+  next.onclick=()=>select((index+1)%stops.length);
+</script>

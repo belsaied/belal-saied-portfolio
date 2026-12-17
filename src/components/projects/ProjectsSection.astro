@@ -1,38 +1,60 @@
 ---
 import { projects } from '../../data/projects';
-import { ProjectCard } from './ProjectCard';
+import Mark from '../common/Mark.astro';
+import Checkout from './Checkout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
+<section class="wrap block" id="projects">
+  <div class="heading"><h2>Featured<br/>Projects</h2><a href="https://github.com/belsaied"><Mark name="GitHub"/>GitHub ↗</a></div>
 
-<section
-  id="work"
-  class="section-spacing border-b-2 border-[#191B24] bg-[#F3F0E8]"
-  aria-label="Selected Engineering Projects"
->
-  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Editorial Section Header -->
-    <div class="border-b-2 border-[#191B24] pb-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2 mb-2">
-          <span class="w-3 h-3 bg-[#173FE5] border border-[#191B24]"></span>
-          <span class="font-['IBM_Plex_Mono'] text-xs font-bold text-[#173FE5] uppercase tracking-widest">
-            SECTION 01 // SELECTED WORK
+  <div class="folders">
+    {projects.map((project,i)=>(
+      <article id={i===2?'freelance':undefined}>
+        <button aria-label={'Explore '+project.title} aria-haspopup="dialog" aria-controls={project.id}>
+          <span class="folder" aria-hidden="true">
+            <span class="paper"></span>
+            <span class:list={['folder-preview',['commerce','hospital','bakery'][i]]}>
+              {i===0 ? <svg viewBox="0 0 320 120" fill="none" stroke="#312908" stroke-width="2">
+                <path d="M0 55h70l24-26h65l30 34h131M0 17h44l42 46h28l41-45h165"/>
+                {[44,105,160,247].map((x,n)=><circle cx={x} cy={[17,29,18,63][n]} r="7" fill="#ffda36"/>)}
+              </svg> : i===2 ? <img src={base+'/assets/logo-lockup-reversed.svg'} alt="" loading="lazy"/> :
+              <svg viewBox="0 0 300 115" fill="none" stroke="currentColor" stroke-width="3"><path d="M0 66H94L119 38 145 102 172 10 195 66H300"/></svg>}
+            </span>
+            <span class="front"><span>{i===0 && <em>Interactive case study</em>}{['E-commerce Microservices','Hospital Management API','Fatafit El Sokkar'][i]}</span><b>↗</b></span>
           </span>
-        </div>
-        <h2 class="text-4xl sm:text-6xl font-black font-['Space_Grotesk'] tracking-tight text-[#191B24]">
-          ENGINEERED ARCHITECTURES.
-        </h2>
-      </div>
-
-      <p class="font-['IBM_Plex_Mono'] text-sm text-[#565968] max-w-md">
-        Two production-aligned backend systems demonstrating distributed microservices decomposition, event choreography, and relational healthcare administration.
-      </p>
-    </div>
-
-    <!-- Projects List -->
-    <div class="space-y-12">
-      {projects.map((project) => (
-        <ProjectCard client:visible project={project} />
-      ))}
-    </div>
+          <span class="folder-info">{project.number} / {['.NET Aspire','Web API','Freelance'][i]} <span>{i===0?'Trace checkout':'View project'} ↗</span></span>
+        </button>
+      </article>
+    ))}
   </div>
+  {projects.map(project=>(
+    <dialog id={project.id} aria-labelledby={project.id+'-title'}>
+      <form method="dialog"><button aria-label="Close project">×</button></form>
+      <small>{project.githubUrl ? project.architectureType : 'Freelance / FATAFIT_ELSOKKAR'}</small>
+      <h3 id={project.id+'-title'}>{project.title}</h3>
+      <p>{project.description}</p>
+      {project.services && <>
+        <Checkout />
+        <h4>Why the order appears later</h4>
+        <p>Pricing needs an answer immediately. Checkout only needs confirmation that the message was published. That choice keeps Ordering out of the request path, but clients must treat 202 Accepted as pending.</p>
+        <h4>Changing the contract</h4>
+        <p>I kept v1 and v2 running together. The second checkout endpoint has its own message, consumer, validator and command handler, so existing clients can keep sending v1 requests.</p>
+        <h4>Inside the four services</h4>
+      </>}
+      {project.services?.map(service=><details><summary>{service.name}</summary><p>{service.description}</p><p>{service.tech.join(' · ')}</p></details>)}
+      {!project.services && project.highlights.map(line=><p class="muted">{line}</p>)}
+      <ul>{[...project.coreTech,...project.infrastructure].map(t=><li>{t}</li>)}</ul>
+      {project.githubUrl && <a href={project.githubUrl} class="pill"><Mark name="GitHub"/>View repository ↗</a>}
+    </dialog>
+  ))}
 </section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('#projects [aria-haspopup="dialog"]').forEach(trigger=>{
+    const modal=document.getElementById(trigger.getAttribute('aria-controls')!) as HTMLDialogElement;
+    trigger.onclick=()=>{modal.showModal();modal.scrollTop=0};
+    modal.onclick=event=>{
+      const rect=modal.getBoundingClientRect();
+      if(event.target===modal && (event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom))modal.close();
+    };
+  });
+</script>

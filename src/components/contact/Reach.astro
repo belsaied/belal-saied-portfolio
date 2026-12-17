@@ -1,0 +1,40 @@
+---
+import Mark from '../common/Mark.astro';
+import Socials from '../common/Socials.astro';
+---
+<section class="wrap block reach" id="contact">
+  <div>
+    <h2>Let’s talk.</h2>
+    <p>Hiring a .NET developer or planning a freelance project? I’d love to hear what you’re building.</p>
+    <div class="mail">
+      <a href="mailto:belalsaied78@gmail.com"><Mark name="Email"/>belalsaied78@gmail.com ↗</a>
+      <button aria-label="Copy email address"><Mark name="Copy"/></button>
+      <span role="status"></span>
+    </div>
+    <Socials/>
+  </div>
+  <form id="draft">
+    <label>Your name<input required name="sender" autocomplete="name" placeholder="What should I call you?" maxlength="80"/></label>
+    <label>Email address<input required type="email" name="email" autocomplete="email" placeholder="you@company.com" maxlength="160"/></label>
+    <label>What do you have in mind?<textarea required name="idea" rows="5" placeholder="Tell me about your project or opportunity…" maxlength="1000"></textarea></label>
+    <button class="pill">Create email draft <span>↗</span></button>
+  </form>
+</section>
+<script>
+  const email='belalsaied78@gmail.com';
+  const form=document.querySelector<HTMLFormElement>('#draft')!;
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(form);
+    const body=data.get('idea')+'\n\n'+data.get('sender')+'\n'+data.get('email');
+    location.href='mailto:'+email+'?subject='+encodeURIComponent('Project enquiry from '+data.get('sender'))+'&body='+encodeURIComponent(body);
+  };
+  const status=document.querySelector('.mail [role=status]')!;
+  let timer=0;
+  document.querySelector('.mail button')!.addEventListener('click',async()=>{
+    try { await navigator.clipboard.writeText(email); status.textContent='Email copied' }
+    catch { status.textContent='Select the address to copy it manually.' }
+    clearTimeout(timer);
+    timer=window.setTimeout(()=>status.textContent='',3000);
+  });
+</script>

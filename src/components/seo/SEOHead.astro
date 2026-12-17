@@ -13,29 +13,32 @@ const {
   title = "Belal Saied — .NET Backend Engineer | Distributed Systems & Microservices",
   description = "Belal Saied is a .NET Backend Engineer specializing in scalable backend systems, distributed architectures, microservices, and clean code in Cairo, Egypt.",
   canonicalUrl = Astro.url.href,
-  image = "/og-image.png"
+  image = "/assets/Belal-Saied-LinkedIn.png"
 } = Astro.props;
 
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://belalsaied.github.io';
-const fullImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://belsaied.github.io';
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const fullImageUrl = image.startsWith('http') ? image : `${siteUrl}${base}${image}`;
 
 // Schema.org Graph definition
 const personSchema = {
   "@type": "Person",
-  "@id": `${siteUrl}/#person`,
+  "@id": `${siteUrl}${base}/#person`,
   "name": "Belal Saied",
   "jobTitle": ".NET Backend Engineer | Distributed Systems & Microservices",
-  "url": siteUrl,
+  "url": canonicalUrl,
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Cairo",
     "addressCountry": "Egypt"
   },
   "sameAs": [
-    "https://github.com/belalsaied",
+    "https://github.com/belsaied",
     "https://linkedin.com/in/belal-saied"
   ],
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "New Cairo Academy" },
   "knowsAbout": [
+    "React", "SignalR", "Hangfire", "GitHub Actions", "xUnit", "Moq", "Shouldly",
     "C#",
     ".NET 9",
     ".NET 10",
@@ -59,11 +62,11 @@ const personSchema = {
 
 const websiteSchema = {
   "@type": "WebSite",
-  "@id": `${siteUrl}/#website`,
-  "url": siteUrl,
+  "@id": `${siteUrl}${base}/#website`,
+  "url": canonicalUrl,
   "name": "Belal Saied — Creative Engineering Portfolio",
   "publisher": {
-    "@id": `${siteUrl}/#person`
+    "@id": `${siteUrl}${base}/#person`
   },
   "inLanguage": "en-US"
 };
@@ -73,15 +76,15 @@ const projectsSchema = projects.map((p) => ({
   "name": p.title,
   "description": p.description,
   "programmingLanguage": "C#",
-  "codeRepository": p.githubUrl,
+  "codeRepository": p.githubUrl || undefined,
   "author": {
-    "@id": `${siteUrl}/#person`
+    "@id": `${siteUrl}${base}/#person`
   }
 }));
 
 const faqSchema = {
   "@type": "FAQPage",
-  "@id": `${siteUrl}/#faq`,
+  "@id": `${siteUrl}${base}/#faq`,
   "mainEntity": faqItems.map((item) => ({
     "@type": "Question",
     "name": item.question,
@@ -117,8 +120,8 @@ const structuredData = {
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:site_name" content="Belal Saied Portfolio" />
 <meta property="og:image" content={fullImageUrl} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content="1734" />
+<meta property="og:image:height" content="907" />
 <meta property="og:image:alt" content="Belal Saied — .NET Backend Engineer | Distributed Systems & Microservices" />
 
 <!-- Twitter / X Cards -->
@@ -129,19 +132,11 @@ const structuredData = {
 <meta name="twitter:image:alt" content="Belal Saied — .NET Backend Engineer" />
 
 <!-- Theme Colors -->
-<meta name="theme-color" content="#F3F0E8" />
-<meta name="msapplication-TileColor" content="#173FE5" />
+<meta name="theme-color" content="#151515" />
+<meta name="msapplication-TileColor" content="#151515" />
 
 <!-- Favicons & Icons -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-<!-- Fonts Preconnect & Load -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
-/>
+<link rel="icon" type="image/svg+xml" href={base+"/favicon.svg"} />
 
 <!-- JSON-LD Structured Data for Search & Answer Engines (AEO) -->
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

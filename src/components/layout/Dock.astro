@@ -1,0 +1,80 @@
+---
+import Socials from '../common/Socials.astro';
+import Mark from '../common/Mark.astro';
+---
+<header class="dock">
+  <a href="#top" class="wordmark">Belal.</a>
+  <button class="mode" aria-label="Light mode" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <g><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+      <path d="M21 14A9 9 0 0110 3a9 9 0 1011 11Z"/>
+    </svg>
+  </button>
+  <button class="more" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="Open menu">•••</button>
+</header>
+<dialog id="menu" aria-label="Site navigation">
+  <button class="dismiss" aria-label="Close menu" autofocus>close <span>×</span></button>
+  <nav aria-label="Sections">
+    <div class="primary">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="secondary">
+      <a href="#skills">Skills</a><a href="#experience">Experience</a>
+      <a href="#freelance">Freelance</a><a href="#approach">Process</a><a href="#faq">FAQ</a>
+    </div>
+  </nav>
+  <div class="menu-base">
+    <a href="mailto:belalsaied78@gmail.com"><Mark name="Email"/>belalsaied78@gmail.com</a>
+    <Socials compact/>
+  </div>
+</dialog>
+<script>
+  const dock=document.querySelector<HTMLElement>('.dock')!;
+  const menu=document.querySelector<HTMLDialogElement>('#menu')!;
+  const more=dock.querySelector<HTMLButtonElement>('button.more')!;
+  const theme=dock.querySelector('button.mode')!;
+  function setTheme(light:boolean){
+    document.body.classList.toggle('light',light);
+    theme.setAttribute('aria-pressed',String(light));
+  }
+  try {setTheme(localStorage.getItem('theme')==='light')} catch {}
+  theme.addEventListener('click',()=>{
+    setTheme(!document.body.classList.contains('light'));
+    try{localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}catch{}
+  });
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  more.onclick=()=>{
+    menu.showModal();
+    menu.scrollTop=0;
+    more.setAttribute('aria-expanded','true');
+  };
+  async function dismiss(hash?:string){
+    if(!menu.open || menu.classList.contains('leaving'))return;
+    menu.classList.add('leaving');
+    if(!calm.matches){
+      await Promise.allSettled(menu.getAnimations({subtree:true}).filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished));
+    }
+    menu.close();
+    menu.classList.remove('leaving');
+    more.setAttribute('aria-expanded','false');
+    if(hash) location.hash=hash;
+  }
+  menu.oncancel=e=>{e.preventDefault();dismiss()};
+  menu.onclick=e=>{
+    const item=e.target as Element;
+    const link=item.closest('a');
+    if(link?.hash){e.preventDefault();dismiss(link.hash);return}
+    const rect=menu.getBoundingClientRect();
+    const outside=e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom;
+    if(item.closest('.dismiss') || link || (item===menu && outside))dismiss();
+  };
+  const footer=document.querySelector('footer')!;
+  function hideAtFooter(){
+    dock.classList.toggle('away',footer.getBoundingClientRect().top<100);
+  }
+  window.addEventListener('scroll',hideAtFooter,{passive:true});
+  window.addEventListener('resize',hideAtFooter);
+  hideAtFooter();
+</script>
